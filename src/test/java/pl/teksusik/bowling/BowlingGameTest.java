@@ -60,4 +60,11 @@ public class BowlingGameTest {
 
         assertEquals(30, game.score());
     }
+
+    @Test
+    public void perfect_game() {
+        rollMany(12, 10);
+
+        assertEquals(300, game.score());
+    }
 }
