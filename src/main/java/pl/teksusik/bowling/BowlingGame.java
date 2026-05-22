@@ -2,6 +2,7 @@ package pl.teksusik.bowling;
 
 public class BowlingGame {
     public static final int MAX_PINS = 10;
+    public static final int FRAMES = 10;
 
     private final int[] rolls = new int[21];
     private int currentRoll = 0;
@@ -18,19 +19,39 @@ public class BowlingGame {
         int score = 0;
         int rollIndex = 0;
 
-        for (int frame = 0; frame < 10; frame++) {
-            if (rolls[rollIndex] == 10) {
-                score += 10 + rolls[rollIndex + 1] + rolls[rollIndex + 2];
+        for (int frame = 0; frame < FRAMES; frame++) {
+            if (isStrike(rollIndex)) {
+                score += MAX_PINS + strikeBonus(rollIndex);
                 rollIndex += 1;
-            } else if ((rolls[rollIndex] + rolls[rollIndex + 1]) == 10) {
-                score += (10 + rolls[rollIndex + 2]);
+            } else if (isSpare(rollIndex)) {
+                score += MAX_PINS + spareBonus(rollIndex);
                 rollIndex += 2;
             } else {
-                score += (rolls[rollIndex] + rolls[rollIndex + 1]);
+                score += sumOfFrame(rollIndex);
                 rollIndex += 2;
             }
         }
 
         return score;
+    }
+
+    private boolean isStrike(int rollIndex) {
+        return rolls[rollIndex] == MAX_PINS;
+    }
+
+    private boolean isSpare(int rollIndex) {
+        return (rolls[rollIndex] + rolls[rollIndex + 1]) == MAX_PINS;
+    }
+
+    private int strikeBonus(int rollIndex) {
+        return rolls[rollIndex + 1] +  rolls[rollIndex + 2];
+    }
+
+    private int spareBonus(int rollIndex) {
+        return rolls[rollIndex + 2];
+    }
+
+    private int sumOfFrame(int rollIndex) {
+        return rolls[rollIndex] + rolls[rollIndex + 1];
     }
 }
