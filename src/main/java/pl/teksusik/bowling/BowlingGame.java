@@ -11,6 +11,7 @@ public class BowlingGame {
 
     private boolean firstRollInFrame = true;
     private int pinsInCurrentFrame = 0;
+    private int tenthFrameRolls = 0;
 
     public void roll(int pins) {
         if (isGameOver()) {
@@ -54,6 +55,14 @@ public class BowlingGame {
     }
 
     private void updateFrameState(int pins) {
+        if (frameNumber < FRAMES) {
+            updateRegularFrame(pins);
+        } else {
+            updateTenthFrame(pins);
+        }
+    }
+
+    private void updateRegularFrame(int pins) {
         if (firstRollInFrame && pins == MAX_PINS) {
             firstRollInFrame = true;
             pinsInCurrentFrame = 0;
@@ -64,6 +73,18 @@ public class BowlingGame {
         } else {
             firstRollInFrame = true;
             pinsInCurrentFrame = 0;
+            frameNumber++;
+        }
+    }
+
+    private void updateTenthFrame(int pins) {
+        tenthFrameRolls++;
+        pinsInCurrentFrame += pins;
+
+        boolean isBonus = pinsInCurrentFrame >= MAX_PINS;
+        int allowedRolls = isBonus ? 3 : 2;
+
+        if (tenthFrameRolls >= allowedRolls) {
             frameNumber++;
         }
     }

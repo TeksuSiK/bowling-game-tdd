@@ -61,13 +61,12 @@ public class BowlingGameTest {
         assertEquals(30, game.score());
     }
 
-    // Disabled, tenth frame logic needs to be fixed
-//    @Test
-//    public void perfect_game() {
-//        rollMany(12, 10);
-//
-//        assertEquals(300, game.score());
-//    }
+    @Test
+    public void perfect_game() {
+        rollMany(12, 10);
+
+        assertEquals(300, game.score());
+    }
 
     @Test
     public void frame_sum_over_10() {
@@ -88,5 +87,25 @@ public class BowlingGameTest {
         rollMany(10, 0);
 
         assertThrows(IllegalStateException.class, () -> game.score());
+    }
+
+    @Test
+    public void tenth_frame_strike_two_bonus_rolls() {
+        rollMany(18, 0);
+        game.roll(10);
+        game.roll(3);
+        game.roll(4);
+
+        assertEquals(17, game.score());
+    }
+
+    @Test
+    public void tenth_frame_spare_one_bonus_roll() {
+        rollMany(18, 0);
+        game.roll(5);
+        game.roll(5);
+        game.roll(4);
+
+        assertEquals(14, game.score());
     }
 }
