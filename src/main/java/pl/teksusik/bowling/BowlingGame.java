@@ -8,6 +8,7 @@ public class BowlingGame {
     private final int[] rolls = new int[MAX_ROLLS];
     private int currentRoll = 0;
 
+    private int pinsStanding = MAX_PINS;
     private int frameNumber = 1;
 
     private boolean firstRollInFrame = true;
@@ -23,9 +24,7 @@ public class BowlingGame {
             throw new IllegalArgumentException("Pins must be between 0 and " + MAX_PINS);
         }
 
-        if (!firstRollInFrame && (pinsInCurrentFrame + pins > MAX_PINS)) {
-            throw new IllegalArgumentException("Frame total pins cannot exceed " + MAX_PINS);
-        }
+        validateFrame(pins);
 
         rolls[currentRoll++] = pins;
         updateFrameState(pins);
@@ -55,6 +54,22 @@ public class BowlingGame {
         return score;
     }
 
+    private void validateFrame(int pins) {
+        if (frameNumber < FRAMES) {
+            if (!firstRollInFrame && (pinsInCurrentFrame + pins > MAX_PINS)) {
+                throw new IllegalArgumentException("Frame total pins cannot exceed " + MAX_PINS);
+            }
+        } else {
+            validateTenthFrame(pins);
+        }
+    }
+
+    private void validateTenthFrame(int pins) {
+        if (pins > pinsStanding) {
+            throw new IllegalArgumentException("Frame total pins cannot exceed " + MAX_PINS);
+        }
+    }
+
     private void updateFrameState(int pins) {
         if (frameNumber < FRAMES) {
             updateRegularFrame(pins);
@@ -81,6 +96,12 @@ public class BowlingGame {
     private void updateTenthFrame(int pins) {
         tenthFrameRolls++;
         pinsInCurrentFrame += pins;
+
+        pinsStanding -= pins;
+        // For bonus shot
+        if (pinsStanding == 0) {
+            pinsStanding = MAX_PINS;
+        }
 
         boolean isBonus = pinsInCurrentFrame >= MAX_PINS;
         int allowedRolls = isBonus ? 3 : 2;
