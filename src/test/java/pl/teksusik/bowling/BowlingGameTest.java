@@ -67,4 +67,10 @@ public class BowlingGameTest {
 
         assertEquals(300, game.score());
     }
+
+    @Test
+    public void frame_sum_over_10() {
+        game.roll(6);
+        assertThrows(IllegalArgumentException.class, () -> game.roll(5));
+    }
 }

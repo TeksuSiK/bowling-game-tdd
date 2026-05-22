@@ -7,12 +7,30 @@ public class BowlingGame {
     private final int[] rolls = new int[21];
     private int currentRoll = 0;
 
+    private boolean firstRollInFrame = true;
+    private int pinsInCurrentFrame = 0;
+
     public void roll(int pins) {
         if (pins < 0 || pins > MAX_PINS) {
             throw new IllegalArgumentException("Pins must be between 0 and " + MAX_PINS);
         }
 
+        if (!firstRollInFrame && (pinsInCurrentFrame + pins > MAX_PINS)) {
+            throw new IllegalArgumentException("Frame total pins cannot exceed " + MAX_PINS);
+        }
+
         rolls[currentRoll++] = pins;
+
+        if (firstRollInFrame && pins == MAX_PINS) {
+            firstRollInFrame = true;
+            pinsInCurrentFrame = 0;
+        } else if (firstRollInFrame) {
+            firstRollInFrame = false;
+            pinsInCurrentFrame = pins;
+        } else {
+            firstRollInFrame = true;
+            pinsInCurrentFrame = 0;
+        }
     }
 
     public int score() {
