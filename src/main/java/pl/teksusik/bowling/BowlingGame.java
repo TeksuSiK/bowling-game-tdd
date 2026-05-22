@@ -7,10 +7,16 @@ public class BowlingGame {
     private final int[] rolls = new int[21];
     private int currentRoll = 0;
 
+    private int frameNumber = 1;
+
     private boolean firstRollInFrame = true;
     private int pinsInCurrentFrame = 0;
 
     public void roll(int pins) {
+        if (isGameOver()) {
+            throw new IllegalStateException("Game is over");
+        }
+
         if (pins < 0 || pins > MAX_PINS) {
             throw new IllegalArgumentException("Pins must be between 0 and " + MAX_PINS);
         }
@@ -24,6 +30,10 @@ public class BowlingGame {
     }
 
     public int score() {
+        if (!isGameOver()) {
+            throw new IllegalStateException("Game is not over yet");
+        }
+
         int score = 0;
         int rollIndex = 0;
 
@@ -47,12 +57,14 @@ public class BowlingGame {
         if (firstRollInFrame && pins == MAX_PINS) {
             firstRollInFrame = true;
             pinsInCurrentFrame = 0;
+            frameNumber++;
         } else if (firstRollInFrame) {
             firstRollInFrame = false;
             pinsInCurrentFrame = pins;
         } else {
             firstRollInFrame = true;
             pinsInCurrentFrame = 0;
+            frameNumber++;
         }
     }
 
@@ -74,5 +86,9 @@ public class BowlingGame {
 
     private int sumOfFrame(int rollIndex) {
         return rolls[rollIndex] + rolls[rollIndex + 1];
+    }
+
+    public boolean isGameOver() {
+        return frameNumber > FRAMES;
     }
 }
