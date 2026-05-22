@@ -19,6 +19,12 @@ public class BowlingGameTest {
         }
     }
 
+    public void rollMany(int... pins) {
+        for (int pin : pins) {
+            game.roll(pin);
+        }
+    }
+
     @Test
     public void gutter_game() {
         rollMany(20, 0);
@@ -107,5 +113,14 @@ public class BowlingGameTest {
         game.roll(4);
 
         assertEquals(14, game.score());
+    }
+
+    // https://devlead.io/CodeKata/TestDrivenBowling
+    @Test
+    public void mixed_game() {
+        int[] pins = {1, 4, 4, 5, 6, 4, 5, 5, 10, 0, 1, 7, 3, 6, 4, 10, 2, 8, 6};
+        rollMany(pins);
+
+        assertEquals(133, game.score());
     }
 }
