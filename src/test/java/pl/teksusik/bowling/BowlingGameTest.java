@@ -162,6 +162,43 @@ public class BowlingGameTest {
         assertEquals(20, game.score());
     }
 
+    @Test
+    public void tenth_frame_spare_then_bonus_roll() {
+        rollMany(18, 0);
+        game.roll(4);
+        game.roll(6);
+        game.roll(7);
+
+        assertEquals(17, game.score());
+    }
+
+    @Test
+    public void tenth_frame_spare_then_strike_bonus() {
+        rollMany(18, 0);
+        game.roll(4);
+        game.roll(6);
+        game.roll(10);
+
+        assertEquals(20, game.score());
+    }
+
+    @Test
+    public void tenth_frame_no_bonus_when_open() {
+        rollMany(18, 0);
+        game.roll(4);
+        game.roll(5);
+
+        assertThrows(IllegalStateException.class, () -> game.roll(6));
+    }
+
+    @Test
+    public void tenth_frame_open_second_roll_over() {
+        rollMany(18, 0);
+        game.roll(4);
+
+        assertThrows(IllegalArgumentException.class, () -> game.roll(7));
+    }
+
     // https://devlead.io/CodeKata/TestDrivenBowling
     @Test
     public void mixed_game() {
