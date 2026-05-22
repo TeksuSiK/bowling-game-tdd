@@ -51,4 +51,13 @@ public class BowlingGameTest {
 
         assertEquals(20, game.score());
     }
+
+    @Test
+    public void strike_bonus_game() {
+        rollMany(1, 10);
+        rollMany(2, 5);
+        rollMany(16, 0);
+
+        assertEquals(30, game.score());
+    }
 }
