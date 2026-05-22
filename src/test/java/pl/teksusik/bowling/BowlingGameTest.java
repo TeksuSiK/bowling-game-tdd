@@ -7,7 +7,13 @@ import static org.junit.jupiter.api.Assertions.*;
 public class BowlingGameTest {
 
     @Test
-    void assert_true() {
-        assertTrue(true);
+    public void gutter_game() {
+        BowlingGame game = new BowlingGame();
+
+        for (int i = 0; i < 20; i++) {
+            game.roll(0);
+        }
+
+        assertEquals(0, game.score());
     }
 }
