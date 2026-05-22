@@ -40,6 +40,6 @@ public class BowlingGameTest {
 
     @Test
     public void above_max_pin_roll() {
-        assertThrows(IllegalArgumentException.class, () -> game.roll(11));
+        assertThrows(IllegalArgumentException.class, () -> game.roll(BowlingGame.MAX_PINS + 1));
     }
 }
