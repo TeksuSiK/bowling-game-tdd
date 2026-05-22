@@ -20,17 +20,7 @@ public class BowlingGame {
         }
 
         rolls[currentRoll++] = pins;
-
-        if (firstRollInFrame && pins == MAX_PINS) {
-            firstRollInFrame = true;
-            pinsInCurrentFrame = 0;
-        } else if (firstRollInFrame) {
-            firstRollInFrame = false;
-            pinsInCurrentFrame = pins;
-        } else {
-            firstRollInFrame = true;
-            pinsInCurrentFrame = 0;
-        }
+        updateFrameState(pins);
     }
 
     public int score() {
@@ -51,6 +41,19 @@ public class BowlingGame {
         }
 
         return score;
+    }
+
+    private void updateFrameState(int pins) {
+        if (firstRollInFrame && pins == MAX_PINS) {
+            firstRollInFrame = true;
+            pinsInCurrentFrame = 0;
+        } else if (firstRollInFrame) {
+            firstRollInFrame = false;
+            pinsInCurrentFrame = pins;
+        } else {
+            firstRollInFrame = true;
+            pinsInCurrentFrame = 0;
+        }
     }
 
     private boolean isStrike(int rollIndex) {
