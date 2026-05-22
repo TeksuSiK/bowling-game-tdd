@@ -3,8 +3,9 @@ package pl.teksusik.bowling;
 public class BowlingGame {
     public static final int MAX_PINS = 10;
     public static final int FRAMES = 10;
+    public static final int MAX_ROLLS = 21;
 
-    private final int[] rolls = new int[21];
+    private final int[] rolls = new int[MAX_ROLLS];
     private int currentRoll = 0;
 
     private int frameNumber = 1;
