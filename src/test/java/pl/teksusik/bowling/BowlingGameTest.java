@@ -32,4 +32,14 @@ public class BowlingGameTest {
 
         assertEquals(20, game.score());
     }
+
+    @Test
+    public void negative_roll() {
+        assertThrows(IllegalArgumentException.class, () -> game.roll(-1));
+    }
+
+    @Test
+    public void above_max_pin_roll() {
+        assertThrows(IllegalArgumentException.class, () -> game.roll(11));
+    }
 }
